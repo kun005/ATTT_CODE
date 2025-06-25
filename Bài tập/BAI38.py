@@ -10,7 +10,7 @@ def solve(S, word):
     return False
 
 s = input("Nhap chuoi sequence: ")
-word = input("Nhap tu world: ")
+word = input("Nhap tu word: ")
 k = 0
 next_word = word
 while solve(s, next_word):

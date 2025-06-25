@@ -11,7 +11,8 @@ def modular_ex(a, b, m):
     return res
 
 
-p, q = map(int, input("Nhap p va q: ").split())
+p= int(input("Nhap p: "))
+q = int(input("Nhap q: "))
 m = int(input("Nhap m: "))
 if (p % 4 == 3) and (q % 4 == 3):
     n = p * q

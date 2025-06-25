@@ -40,6 +40,6 @@ if e <= 1 or e >= phi or ucln(e, phi) != 1:
     exit()
     
 c = modular_ex(m, e, n)
-print("Ket qua ma hoa c la:", c)
+print(c)
 
 

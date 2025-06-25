@@ -25,7 +25,6 @@ words = ["" for _ in range(n)]
 for i in range(n):
     words[i] = input()
 
-# Khởi tạo kết quả là một danh sách rỗng có sẵn độ dài
 result = [""] * n
 
 # Tìm tiền tố ngắn nhất duy nhất cho mỗi từ
@@ -40,10 +39,10 @@ for i in range(n):
             result[i] = prefix
             break
 
-# In kết quả 
 output = ""
 for i in range(n):
     output += result[i]
-    if i != n - 1:
+    if i != n - 1: # chưa phải từ cuối cùng
         output += " "
-print(output)
+
+print(output, end="")

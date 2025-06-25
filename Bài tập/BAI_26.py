@@ -1,5 +1,4 @@
 
-
 k = int(input("Nhập độ dài tiền tố: "))
 n = int(input("Nhập số lượng chuỗi: "))
 arr = []
@@ -9,8 +8,6 @@ for i in range(n):
     arr += [s]
 
 str_check = input("Nhập chuỗi cần kiểm tra: ")
-
-# :k -> cắt chuỗi 
 prefix = str_check[:k] #lấy tiền tố có độ dài k đầu tiên của chuỗi
 
 count = 0

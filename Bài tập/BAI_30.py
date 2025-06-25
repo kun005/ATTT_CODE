@@ -1,4 +1,4 @@
-def css(s):
+def solve(s):
     #1. đếm tần suất ký tự
     f = {} 
     for c_val in s:
@@ -9,13 +9,13 @@ def css(s):
             
     t = 0
     for char in f:
-        k_freq = f[char]
+        k = f[char]
         # công thức tính số chuỗi con với tần suất k lần 
-        t = t + (k_freq * (k_freq + 1)) // 2
+        t = t + (k * (k + 1)) // 2
         
     return t
 s = input("Nhập chuỗi s: ")
-print("kết quả:", css(s))
+print("kết quả:", solve(s))
 
 #để in tất cả các chuỗi con 
 # def in_all(s):

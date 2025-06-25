@@ -37,5 +37,5 @@ def sovle(A, B):
 if __name__ == "__main__":
     A = input("Nhập chuỗi A: ")
     B = input("Nhập chuỗi B: ")
-    result = sovle(A, B)
-    print(result)
+    res = sovle(A, B)
+    print(res)

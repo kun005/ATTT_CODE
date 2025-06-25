@@ -3,15 +3,15 @@ def extended_gcd(a, b):
     if b == 0:
         return a, 1, 0
     else:
-        gcd , x1, y1 = extended_gcd(b, a % b)
+        gcd, x1, y1 = extended_gcd(b, a % b)
         x = y1
         y = x1 - (a // b) * y1
         return gcd, x, y
-def Invert_Fp(a, b):
-    gcd, x, y = extended_gcd(a, b)
+def Invert_Fp(a, p):
+    gcd, x, y = extended_gcd(a, p)
     if gcd != 1:
         raise ValueError("Nghịch đảo không tồn tại")
-    return x % b
+    return x % p
 
 
 #Viết theo trong slide

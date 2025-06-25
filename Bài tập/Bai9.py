@@ -44,7 +44,6 @@ if __name__ == "__main__":
     
     s = modular_ex(a, x, p)
     s1 = Invert_Fp(s, p)
-    print("Nghich dao cua (a^x) mod p la :", s1)
     m = (b * s1) % p
     print("Gia tri cua m la:", m)
     

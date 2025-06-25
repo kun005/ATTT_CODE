@@ -1,6 +1,4 @@
 
-
-
 def last_occur(y):
     table = {} #khởi tạo tập rỗng lưu vị trí cuối cùng của từng ký tự
     for i in range(len(y)):
@@ -28,16 +26,7 @@ def Boier_moore(X, Y):
         
         if j < 0: #toàn bộ p khớp tại vt s
             res += [s + 1]
-            if s + m < n: 
-                next_char = X[s + m] #ký tự trong chuỗi text đứng ngay sau đoạn vừa khớp hoàn toàn tại vị trí s
-                if next_char in bc_table:
-                    val = bc_table[next_char]
-                else: 
-                    val = -1
-                kc = m - val
-                s += max(1, kc)
-            else:
-                s += 1
+            s += m
         #có ký tự không khớp
         else: 
             bad_char = X[s + j]
@@ -47,7 +36,6 @@ def Boier_moore(X, Y):
                 val = -1
             Kc1 = j - val
             s += max(1, Kc1)
-            #sử dụng max đảm bảo luôn dịch ít nhất 1 bước
     if not res:
         return -1
     return res[-1] #vị trí xuất hiện cuối cùng của X trong Y

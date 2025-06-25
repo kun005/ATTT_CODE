@@ -19,7 +19,7 @@ def modular_ex(a, b, m):
     if m == 1:
         return 0
     res = 1
-    a = a % m # rút gọn cơ số trước nếu lớn hơn m
+    a = a % m 
     while b > 0:
         if b % 2 == 1:
             res = (res * a) % m 

@@ -7,15 +7,17 @@ def nto(n):
              return 0
          return 1
 
-#Bình phương có lặp (a^b mod m)
-def modular(a, b, m):
-    if b == 0:
-        return 1
-    half = modular(a, b // 2, m)
-    res = (half * half) % m
-    if b % 2 == 1:
-        res = (res *a ) % m
-    return res 
+def modular_ex(a, b, m):
+    if m == 1:
+       return 0
+    res = 1
+    a = a % m
+    while b > 0:
+        if b % 2 == 1:
+            res = (res * a) % m
+        a = (a * a) % m
+        b = b // 2 
+    return res  
     
 p = int(input("Nhap so nguyen to p: "))
 g = int(input("Nhap phan tu nguyen thuy g: "))
@@ -25,7 +27,7 @@ if not nto(p) or x < 1 or x > p -2:
     print("Du lieu khong hop le")
     exit()
 
-y = modular(g, x, p)
+y = modular_ex(g, x, p)
 print("Khoa cong khai y la:", y)
 
 

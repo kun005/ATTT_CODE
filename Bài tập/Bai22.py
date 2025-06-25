@@ -15,7 +15,7 @@ def Boier_moore(txt, pat):
     if m > n:
         return [-1]
     
-    bc_table = last_occur(pat) #cho biết vị trí cuối cùng mỗi ký tự xuất hiện trong pattern
+    table = last_occur(pat) #cho biết vị trí cuối cùng mỗi ký tự xuất hiện trong pattern
     res = []
     s = 0 #tạo vị trí bắt đầu so khớp trong text 
     while s <= n - m:
@@ -25,25 +25,16 @@ def Boier_moore(txt, pat):
         
         if j < 0: #toàn bộ p khớp tại vt s
             res += [s + 1]
-            if s + m < n: 
-                next_char = txt[s + m] #ký tự trong chuỗi text đứng ngay sau đoạn pattern vừa khớp hoàn toàn tại vị trí s
-                if next_char in bc_table:
-                    val = bc_table[next_char]
-                else:
-                    val = - 1
-                kc = m - val
-                s += max(1, kc)
-            else:
-                s += 1
+            s += m
         #có ký tự không khớp
         else: 
             bad_char = txt[s + j]
-            if bad_char in bc_table:
-                val = bc_table[bad_char]
+            if bad_char in table:
+                val = table[bad_char]
             else:
                 val = - 1
-            kc1 = j - val
-            s += max(1, kc1)
+            kc = j - val
+            s += max(1, kc)
     if not res:
         return [-1]
     return res

@@ -2,10 +2,10 @@ def check(mau, chuoi_ktra):
     m = len(mau)
     n = len(chuoi_ktra)
     if m != n: return False
-    map1 = {} # kí tự mẫu -> ký tự hành vi'
+    map1 = {} # kí tự mẫu -> ký tự hành vi
     map2 = {} # kí tự hành vi -> kí tự mẫu
     
-    for i in range(len(mau)):
+    for i in range(m):
         ktu_mau = mau[i]
         ktu_hvi = chuoi_ktra[i]
         if ktu_mau in map1:
@@ -18,13 +18,13 @@ def check(mau, chuoi_ktra):
             map2[ktu_hvi] = ktu_mau
     return True
 
-N = int(input("Nhập số lượng các hành vi trong CSDL: "))
+N = int(input())
 ds_hanh_vi = []
 for _ in range(N):
     hanh_vi = input()
     ds_hanh_vi += [hanh_vi]
     
-mau_can_tim = input("Chuỗi ký tự đại diện cho mẫu hành vi: ")
+mau_can_tim = input()
 res =[]
 for hanh_vi in ds_hanh_vi:
     if check(mau_can_tim, hanh_vi):

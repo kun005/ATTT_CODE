@@ -1,11 +1,11 @@
 
-def random(min, max, seed):
+def random(min, max, X):
     a = 1664525
     c = 1013904223
     m = 2**32
     
-    seed = (a * seed + c) % m
-    rand = seed % (max - min + 1) + min
+    X = (a * X + c) % m
+    rand = X % (max - min + 1) + min
     return rand
 
 def modular_ex(a, b, m):
@@ -36,8 +36,8 @@ def miller_rabin(n, t=10):
         return False
     s, r = Tach(n - 1)
     for _ in range(t):
-        seed = 12345
-        a = random(2, n - 2, seed)
+        X = 12345
+        a = random(2, n - 2, X)
         y = modular_ex(a, r, n)
         if y != 1 and y != n - 1:
             j = 1
@@ -50,14 +50,13 @@ def miller_rabin(n, t=10):
                 return False
     return True
 
-
 def main():
     N = int(input("Nhap so luong ptu cua mang: "))
 
     arr = input("Nhap cac ptu cua mang: ")
     nums = list(map(int, arr.split()))
 
-    ket_qua = [] # tao mang luu kq
+    ket_qua = []
     check = [] # tạo 1 tập rỗng để ktra xem ptu đã xuất hiện hay chưa?
     
     for so in nums:

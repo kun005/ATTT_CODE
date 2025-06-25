@@ -43,7 +43,7 @@ if __name__ == "__main__":
     b = int(input("Nhập b: "))
     
     if 2 <= a < b <= 10**4:
-        print("Tong cac so nguyen to trong doan la:", tong(a, b, t))
+        print("Tong cac so nguyen la:", tong(a, b, t))
     else:
         print(0)
 

@@ -9,7 +9,7 @@ def remove(s, t):
     i = 0
 
     while i < n:
-        #s[start : end] -> toán tử slice : tạo ra một chuỗi con kthu trc chỉ số end
+        #s[start : end] 
         if i + m <= n and s[i : i + m] == t:
             i += m 
         else:

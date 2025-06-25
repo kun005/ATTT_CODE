@@ -8,7 +8,7 @@ def modular_ex(a, b, m):
         if b % 2 == 1:
             res = (res * a) % m
         a = (a * a) % m
-        b = b // 2 #chia cho 2
+        b = b // 2 
     return res     
     
 p, g = map(int, input("Nhap gia tri p va g: ").strip().split())
